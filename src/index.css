@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ---- Theme tokens (consumed by tailwind.config.js) ---- */
+  :root {
+    --bg: 5 7 13; /* near-black navy */
+    --surface: 13 17 28;
+    --ink: 226 232 240; /* slate-200 */
+    --muted: 148 163 184; /* slate-400 */
+    --accent: 34 211 238; /* cyan-400 */
+    --accent-2: 168 85 247; /* purple-500 */
+  }
+
+  /* Alternate accent themes toggled by the ThemeToggle component. */
+  :root[data-accent='violet'] {
+    --accent: 139 92 246;
+    --accent-2: 236 72 153;
+  }
+  :root[data-accent='emerald'] {
+    --accent: 16 185 129;
+    --accent-2: 34 211 238;
+  }
+  :root[data-accent='amber'] {
+    --accent: 245 158 11;
+    --accent-2: 244 63 94;
+  }
+
+  /* Light mode (theme switcher). Kept readable while staying on-brand. */
+  :root.light {
+    --bg: 244 246 251;
+    --surface: 255 255 255;
+    --ink: 15 23 42;
+    --muted: 71 85 105;
+  }
+
+  * {
+    border-color: rgb(var(--ink) / 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor is rendered by JS; hide the native one on devices
+     that support a fine pointer (desktop). Touch devices keep theirs. */
+  @media (hover: hover) and (pointer: fine) {
+    body.custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+    color: rgb(var(--ink));
+  }
+
+  /* Themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--accent) / 0.4);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.7);
+  }
+}
+
+@layer components {
+  /* Frosted-glass surface used throughout the UI. */
+  .glass {
+    @apply bg-surface/40 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .glass-strong {
+    @apply bg-surface/70 backdrop-blur-2xl border border-white/10;
+  }
+
+  /* Gradient text for headings / brand. */
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--accent) / 0.6),
+      transparent 40%,
+      transparent 60%,
+      rgb(var(--accent-2) / 0.6)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 sm:px-10 md:py-28 lg:px-16;
+  }
+}
+
+@layer utilities {
+  /* Respect users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
