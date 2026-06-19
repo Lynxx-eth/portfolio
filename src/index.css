@@ -117,11 +117,168 @@
   }
 
   .section-padding {
-    @apply px-6 py-20 sm:px-10 md:py-28 lg:px-16;
+    @apply px-6 py-24 sm:px-10 md:py-32 lg:px-16;
+  }
+
+  /* ────────────────────────────────────────────────────────────
+     3D / FUTURISTIC SYSTEM
+     ──────────────────────────────────────────────────────────── */
+
+  /* Neon glowing text — for bold headings. */
+  .text-neon {
+    color: rgb(var(--ink));
+    text-shadow:
+      0 0 6px rgb(var(--accent) / 0.55),
+      0 0 22px rgb(var(--accent) / 0.35);
+  }
+
+  /* Layered, extruded 3D text — stacked shadows fake real depth. */
+  .text-3d {
+    text-shadow:
+      0 1px 0 rgb(var(--accent) / 0.4),
+      0 2px 0 rgb(0 0 0 / 0.5),
+      0 3px 0 rgb(0 0 0 / 0.4),
+      0 4px 0 rgb(0 0 0 / 0.35),
+      0 6px 12px rgb(0 0 0 / 0.7),
+      0 0 30px rgb(var(--accent) / 0.4);
+  }
+
+  /* Thick extruded panel — the core "bold 3D" surface. */
+  .panel-3d {
+    @apply relative rounded-2xl;
+    background: linear-gradient(
+      160deg,
+      rgb(var(--surface) / 0.85),
+      rgb(var(--bg) / 0.9)
+    );
+    border: 1px solid rgb(var(--accent) / 0.18);
+    box-shadow: theme('boxShadow.extrude');
+    backdrop-filter: blur(12px);
+  }
+
+  /* HUD corner brackets — techy frame drawn with layered gradients. */
+  .hud {
+    position: relative;
+  }
+  .hud::before,
+  .hud::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgb(var(--accent) / 0.8);
+    pointer-events: none;
+  }
+  .hud::before {
+    top: 10px;
+    left: 10px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 6px;
+  }
+  .hud::after {
+    bottom: 10px;
+    right: 10px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 6px;
+  }
+
+  /* Neon divider line with a moving sheen. */
+  .glow-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--accent) / 0.8),
+      rgb(var(--accent-2) / 0.8),
+      transparent
+    );
+    box-shadow: 0 0 12px rgb(var(--accent) / 0.5);
+  }
+
+  /* Animated scanline overlay for the "monitor" feel. */
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgb(var(--accent) / 0.04) 0px,
+      rgb(var(--accent) / 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  /* Animated perspective grid floor (used in the background). */
+  .cyber-grid {
+    background-image:
+      linear-gradient(rgb(var(--accent) / 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--accent) / 0.18) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Tech mono label ("// 01 — SKILLS"). */
+  .tech-label {
+    @apply font-mono text-xs uppercase tracking-[0.35em] text-accent;
+  }
+
+  /* Infinite marquee track (content duplicated, translate -50% to loop). */
+  .animate-marquee {
+    animation-name: marquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
 @layer utilities {
+  /* 3D transform helpers (Tailwind core lacks these). */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-1500 {
+    perspective: 1500px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .transform-gpu-3d {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
   /* Respect users who prefer reduced motion. */
   @media (prefers-reduced-motion: reduce) {
     *,

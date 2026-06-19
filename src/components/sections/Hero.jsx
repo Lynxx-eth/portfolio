@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Download, Sparkles, ChevronDown } from 'lucide-react'
-import * as Icons from 'lucide-react'
+import { ArrowRight, Download, ChevronDown, Terminal } from 'lucide-react'
+import { getIcon } from '../../lib/icons'
 import { profile, socials } from '../../data/content'
+import Magnetic from '../ui/Magnetic'
+
+// Heavy WebGL scene — lazy-loaded so it never blocks first paint.
+const Hero3D = lazy(() => import('../ui/Hero3D'))
 
 /** Simple typewriter that cycles through profile.titles. */
 function useTypewriter(words, speed = 90, pause = 1600) {
@@ -46,8 +50,19 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
 }
 
+/** Decorative HUD corner bracket. */
+function Corner({ className }) {
+  return (
+    <span
+      className={`absolute h-10 w-10 border-accent/50 ${className}`}
+      aria-hidden="true"
+    />
+  )
+}
+
 export default function Hero() {
   const typed = useTypewriter(profile.titles)
+  const stack = ['JavaScript', 'TypeScript', 'Solidity', 'Rust', 'Go', 'Python']
 
   return (
     <section
@@ -58,50 +73,79 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-accent/20 blur-[120px]" />
       <div className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-accent-2/20 blur-[120px]" />
 
+      {/* WebGL 3D crystal (lazy) */}
+      <div className="pointer-events-none absolute inset-0 z-0 opacity-70">
+        <Suspense fallback={null}>
+          <Hero3D />
+        </Suspense>
+      </div>
+
+      {/* HUD corner brackets framing the viewport */}
+      <div className="pointer-events-none absolute inset-5 hidden md:block">
+        <Corner className="left-0 top-0 border-l-2 border-t-2 animate-glow-pulse" />
+        <Corner className="right-0 top-0 border-r-2 border-t-2 animate-glow-pulse" />
+        <Corner className="bottom-0 left-0 border-b-2 border-l-2 animate-glow-pulse" />
+        <Corner className="bottom-0 right-0 border-b-2 border-r-2 animate-glow-pulse" />
+      </div>
+
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
         className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center"
       >
-        {profile.availableForWork && (
-          <motion.span
-            variants={item}
-            className="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm text-muted"
-          >
+        {/* Status strip */}
+        <motion.div
+          variants={item}
+          className="mb-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted"
+        >
+          <span className="flex items-center gap-1.5">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            Available for new projects
-          </motion.span>
-        )}
-
-        <motion.p
-          variants={item}
-          className="mb-3 flex items-center gap-2 font-mono text-sm text-accent"
-        >
-          <Sparkles className="h-4 w-4" /> Hi, my name is
-        </motion.p>
-
-        <motion.h1
-          variants={item}
-          className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl md:text-7xl"
-        >
-          {profile.name}
-        </motion.h1>
-
-        <motion.div
-          variants={item}
-          className="mt-4 flex min-h-[2.5rem] items-center justify-center text-xl font-semibold text-muted sm:text-3xl"
-        >
-          <span className="text-gradient">{typed}</span>
-          <span className="ml-1 inline-block h-7 w-0.5 animate-pulse bg-accent sm:h-8" />
+            System Online
+          </span>
+          <span className="text-white/20">//</span>
+          <span>{profile.location}</span>
+          {profile.availableForWork && (
+            <>
+              <span className="text-white/20">//</span>
+              <span className="text-accent">Available for Work</span>
+            </>
+          )}
         </motion.div>
 
         <motion.p
           variants={item}
-          className="mt-6 max-w-2xl text-base text-muted sm:text-lg"
+          className="mb-3 font-mono text-sm tracking-widest text-accent"
+        >
+          {'// Hi, my name is'}
+        </motion.p>
+
+        {/* Bold animated-gradient 3D name */}
+        <motion.h1
+          variants={item}
+          className="animate-gradient-x bg-gradient-to-r from-accent via-white to-accent-2 bg-[length:200%_auto] bg-clip-text font-display text-6xl font-bold uppercase leading-[0.9] tracking-tight text-transparent [filter:drop-shadow(0_3px_12px_rgb(var(--accent)/0.45))] sm:text-7xl md:text-8xl"
+        >
+          {profile.name}
+        </motion.h1>
+
+        {/* Terminal-style role line */}
+        <motion.div
+          variants={item}
+          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent/20 bg-surface/40 px-4 py-2.5 font-mono text-base backdrop-blur-md sm:text-lg"
+        >
+          <Terminal className="h-4 w-4 text-accent-2" />
+          <span className="text-muted">~/lynxx</span>
+          <span className="text-accent-2">$</span>
+          <span className="font-semibold text-gradient">{typed}</span>
+          <span className="inline-block h-5 w-[3px] animate-pulse bg-accent" />
+        </motion.div>
+
+        <motion.p
+          variants={item}
+          className="mt-7 max-w-2xl text-base text-muted sm:text-lg"
         >
           {profile.tagline}
         </motion.p>
@@ -111,32 +155,36 @@ export default function Hero() {
           variants={item}
           className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-            }}
-            className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-7 py-3.5 font-semibold text-bg shadow-glow transition hover:opacity-90"
-          >
-            View My Work
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl glass px-7 py-3.5 font-semibold transition hover:text-accent hover:shadow-glow"
-          >
-            <Download className="h-4 w-4" />
-            Download CV
-          </a>
+          <Magnetic>
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-2 px-8 py-4 font-display text-sm font-bold uppercase tracking-wider text-bg shadow-neon transition hover:scale-[1.03]"
+            >
+              View My Work
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-accent/30 bg-surface/40 px-8 py-4 font-display text-sm font-bold uppercase tracking-wider backdrop-blur-md transition hover:border-accent hover:text-accent hover:shadow-glow"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+          </Magnetic>
         </motion.div>
 
         {/* Socials */}
         <motion.div variants={item} className="mt-10 flex items-center gap-4">
           {socials.map((s) => {
-            const Icon = Icons[s.icon] ?? Icons.Link
+            const Icon = getIcon(s.icon)
             return (
               <a
                 key={s.label}
@@ -150,6 +198,19 @@ export default function Hero() {
               </a>
             )
           })}
+        </motion.div>
+
+        {/* Tech stack strip */}
+        <motion.div
+          variants={item}
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted/70"
+        >
+          {stack.map((t, i) => (
+            <span key={t} className="flex items-center gap-3">
+              {i > 0 && <span className="text-accent/40">+</span>}
+              <span className="transition-colors hover:text-accent">{t}</span>
+            </span>
+          ))}
         </motion.div>
       </motion.div>
 

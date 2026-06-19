@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react'
-import * as Icons from 'lucide-react'
+import { getIcon } from '../../lib/icons'
 import { profile, socials, navLinks } from '../../data/content'
 
 export default function Footer() {
@@ -45,7 +45,7 @@ export default function Footer() {
             <h3 className="font-semibold">Connect</h3>
             <div className="flex gap-3">
               {socials.map((s) => {
-                const Icon = Icons[s.icon] ?? Icons.Link
+                const Icon = getIcon(s.icon)
                 return (
                   <a
                     key={s.label}

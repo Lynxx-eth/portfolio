@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Command } from 'lucide-react'
 import { navLinks, profile } from '../../data/content'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import ThemeToggle from '../ui/ThemeToggle'
@@ -9,6 +10,8 @@ export default function Navbar({ theme }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const active = useScrollSpy(navLinks.map((l) => l.id))
+  const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -19,8 +22,22 @@ export default function Navbar({ theme }) {
 
   const handleNav = (id) => {
     setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const scroll = () =>
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    // If we're on a sub-page (e.g. a case study), go home first, then scroll.
+    if (location.pathname !== '/') {
+      navigate('/')
+      setTimeout(scroll, 90)
+    } else {
+      scroll()
+    }
   }
+
+  // Fire the same shortcut the command palette listens for.
+  const openCommand = () =>
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }),
+    )
 
   return (
     <motion.header
@@ -69,6 +86,15 @@ export default function Navbar({ theme }) {
         </ul>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={openCommand}
+            aria-label="Open command palette"
+            title="Command palette (Ctrl/⌘ + K)"
+            className="hidden items-center gap-2 rounded-xl glass px-3 py-2 text-xs text-muted transition hover:text-accent sm:flex"
+          >
+            <Command className="h-3.5 w-3.5" />
+            <kbd className="font-mono">⌘K</kbd>
+          </button>
           <ThemeToggle {...theme} />
           <a
             href="#contact"

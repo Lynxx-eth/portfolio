@@ -292,7 +292,123 @@ export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'stats', label: 'Stats' },
   { id: 'experience', label: 'Experience' },
   { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ]
+
+/**
+ * ────────────────────────────────────────────────────────────────
+ *  CASE STUDIES
+ *  Detailed write-ups for selected projects, shown at /projects/:slug.
+ *  The `slug` must match the GitHub repo name so project cards can link
+ *  to them automatically. Edit the copy to tell each project's real story.
+ * ────────────────────────────────────────────────────────────────
+ */
+export const caseStudies = {
+  'payback-protocol': {
+    slug: 'payback-protocol',
+    title: 'Payback Protocol',
+    tagline: 'A trustless on-chain protocol for streaming repayments and rewards.',
+    year: '2024',
+    role: 'Smart Contract & Full Stack Developer',
+    cover: '#0ea5e9',
+    problem:
+      'Manual, off-chain repayment tracking was error-prone and opaque. Users needed a transparent, automated way to schedule and settle payments on-chain without trusting a middleman.',
+    approach: [
+      'Designed gas-optimized Solidity contracts for scheduled, streaming repayments.',
+      'Built a real-time React dashboard with wallet connection and live transaction status.',
+      'Added event indexing so users can audit the full repayment history on-chain.',
+    ],
+    architecture: [
+      'Solidity contracts (Foundry) with full unit + invariant test coverage',
+      'React + wagmi/viem frontend for wallet auth and contract calls',
+      'The Graph subgraph for fast historical queries',
+    ],
+    results: [
+      { metric: '40%', label: 'Lower gas vs. naive design' },
+      { metric: '100%', label: 'Test coverage' },
+      { metric: '0', label: 'Critical audit findings' },
+    ],
+    tech: ['Solidity', 'Foundry', 'React', 'wagmi', 'The Graph'],
+  },
+  'diamond-reserve-hub': {
+    slug: 'diamond-reserve-hub',
+    title: 'Diamond Reserve Hub',
+    tagline: 'A modular treasury & reserve management dApp built on the Diamond standard.',
+    year: '2024',
+    role: 'Blockchain Engineer',
+    cover: '#a855f7',
+    problem:
+      'Protocols outgrow monolithic contracts and need upgradeable, modular systems without redeploying everything or risking storage clashes.',
+    approach: [
+      'Implemented EIP-2535 (Diamonds) for modular, upgradeable facets.',
+      'Built a clean admin UI to inspect facets, balances and reserve ratios.',
+      'Wrote exhaustive tests for upgrade safety and access control.',
+    ],
+    architecture: [
+      'EIP-2535 Diamond proxy + facets (Solidity)',
+      'Hardhat deployment & upgrade scripts',
+      'Next.js dashboard with ethers.js',
+    ],
+    results: [
+      { metric: '∞', label: 'Upgradeable facets' },
+      { metric: '6', label: 'Modular facets shipped' },
+      { metric: 'A+', label: 'Static-analysis grade' },
+    ],
+    tech: ['Solidity', 'EIP-2535', 'Hardhat', 'Next.js', 'ethers.js'],
+  },
+  'monstajam-music-hub': {
+    slug: 'monstajam-music-hub',
+    title: 'MonstaJam Music Hub',
+    tagline: 'A social music platform for discovering, sharing and streaming tracks.',
+    year: '2023',
+    role: 'Full Stack Developer',
+    cover: '#22d3ee',
+    problem:
+      'Independent artists lacked a focused, fast place to share tracks and grow an audience without the noise of mainstream platforms.',
+    approach: [
+      'Built a responsive streaming UI with playlists, likes and profiles.',
+      'Designed a scalable API and media pipeline for uploads and playback.',
+      'Optimized for fast first-play and smooth seeking.',
+    ],
+    architecture: [
+      'React + TypeScript frontend',
+      'Node.js API with PostgreSQL',
+      'Object storage + CDN for media delivery',
+    ],
+    results: [
+      { metric: '<1s', label: 'Time to first play' },
+      { metric: '100%', label: 'Responsive across devices' },
+      { metric: '∞', label: 'Playlists supported' },
+    ],
+    tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
+  },
+  'image-generator': {
+    slug: 'image-generator',
+    title: 'AI Image Generator',
+    tagline: 'A sleek web app that turns text prompts into images.',
+    year: '2024',
+    role: 'Full Stack Developer',
+    cover: '#10b981',
+    problem:
+      'Most image-gen UIs are clunky. The goal was a fast, beautiful interface that makes prompting and iterating effortless.',
+    approach: [
+      'Built a clean prompt UI with history, presets and instant previews.',
+      'Streamed generation status for responsive feedback.',
+      'Deployed on edge infrastructure for low latency.',
+    ],
+    architecture: [
+      'TypeScript + React frontend',
+      'Serverless API routes',
+      'Deployed on Vercel',
+    ],
+    results: [
+      { metric: 'Live', label: 'Deployed on Vercel' },
+      { metric: 'Edge', label: 'Low-latency delivery' },
+      { metric: '∞', label: 'Prompts generated' },
+    ],
+    tech: ['TypeScript', 'React', 'Vercel'],
+  },
+}

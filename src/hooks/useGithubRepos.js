@@ -17,6 +17,7 @@ function normalize(repo) {
   return {
     title: titleize(repo.name),
     name: repo.name,
+    language: repo.language || null,
     description: repo.description || 'A project I built — open the repo for details.',
     tech: [repo.language, ...(repo.topics || [])].filter(Boolean).slice(0, 6),
     github: repo.html_url,

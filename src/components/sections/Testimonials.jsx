@@ -2,7 +2,13 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Quote, ChevronLeft, ChevronRight } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
+import Marquee from '../ui/Marquee'
 import { testimonials } from '../../data/content'
+
+// "Founder, Web3 Labs" -> "Web3 Labs"
+const companies = [
+  ...new Set(testimonials.map((t) => t.title.split(', ')[1] || t.title)),
+]
 
 export default function Testimonials() {
   const [index, setIndex] = useState(0)
@@ -23,13 +29,14 @@ export default function Testimonials() {
     <section id="testimonials" className="section-padding bg-grid-fade">
       <div className="mx-auto max-w-4xl">
         <SectionHeading
+          index={6}
           eyebrow="Testimonials"
           title="What People Say"
           subtitle="A few kind words from people I've worked with."
         />
 
         <div className="relative">
-          <div className="gradient-border relative overflow-hidden rounded-3xl glass p-8 sm:p-12">
+          <div className="hud scanlines relative overflow-hidden rounded-3xl panel-3d p-8 sm:p-12">
             <Quote className="absolute -right-2 -top-2 h-24 w-24 text-accent/10" />
 
             <AnimatePresence mode="wait">
@@ -91,6 +98,22 @@ export default function Testimonials() {
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
+        </div>
+
+        {/* Trusted-by logo marquee */}
+        <div className="mt-16">
+          <p className="mb-6 text-center font-mono text-xs uppercase tracking-[0.3em] text-muted">
+            Trusted by teams at
+          </p>
+          <Marquee
+            items={companies}
+            speed={28}
+            renderItem={(c) => (
+              <span className="font-display text-xl font-bold uppercase tracking-wide text-muted/50 transition-colors hover:text-accent">
+                {c}
+              </span>
+            )}
+          />
         </div>
       </div>
     </section>

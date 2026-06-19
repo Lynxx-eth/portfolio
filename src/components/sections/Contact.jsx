@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Mail, MapPin, Send, CheckCircle2, Loader2 } from 'lucide-react'
-import * as Icons from 'lucide-react'
+import { getIcon } from '../../lib/icons'
 import SectionHeading from '../ui/SectionHeading'
 import { profile, socials } from '../../data/content'
 
@@ -54,6 +54,7 @@ export default function Contact() {
     <section id="contact" className="section-padding">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          index={7}
           eyebrow="Contact"
           title="Let's Build Something"
           subtitle="Have a project in mind or just want to say hi? My inbox is always open."
@@ -70,7 +71,7 @@ export default function Contact() {
           >
             <a
               href={`mailto:${profile.email}`}
-              className="gradient-border flex items-center gap-4 rounded-2xl glass p-5 transition hover:shadow-glow"
+              className="hud panel-3d flex items-center gap-4 p-5 transition hover:shadow-extrude-hover"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-accent/20 to-accent-2/20 text-accent">
                 <Mail className="h-5 w-5" />
@@ -81,7 +82,7 @@ export default function Contact() {
               </div>
             </a>
 
-            <div className="gradient-border flex items-center gap-4 rounded-2xl glass p-5">
+            <div className="hud panel-3d flex items-center gap-4 p-5">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-accent/20 to-accent-2/20 text-accent">
                 <MapPin className="h-5 w-5" />
               </span>
@@ -91,11 +92,11 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl glass p-5">
+            <div className="panel-3d p-5">
               <div className="mb-3 text-sm text-muted">Find me online</div>
               <div className="flex gap-3">
                 {socials.map((s) => {
-                  const Icon = Icons[s.icon] ?? Icons.Link
+                  const Icon = getIcon(s.icon)
                   return (
                     <a
                       key={s.label}
@@ -121,7 +122,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.6 }}
-            className="gradient-border rounded-2xl glass p-6 sm:p-8 lg:col-span-3"
+            className="hud panel-3d p-6 sm:p-8 lg:col-span-3"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>

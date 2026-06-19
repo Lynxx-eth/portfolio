@@ -8,6 +8,7 @@ export default function Experience() {
     <section id="experience" className="section-padding bg-grid-fade">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
+          index={4}
           eyebrow="Experience"
           title="My Journey So Far"
           subtitle="Roles and milestones that shaped how I build."
@@ -42,7 +43,7 @@ export default function Experience() {
                       left ? 'sm:pr-12' : 'sm:pl-12'
                     }`}
                   >
-                    <div className="gradient-border rounded-2xl glass p-6 transition hover:shadow-glow">
+                    <div className="hud panel-3d p-6 transition hover:shadow-extrude-hover">
                       <span className="font-mono text-xs uppercase tracking-widest text-accent">
                         {exp.period}
                       </span>
